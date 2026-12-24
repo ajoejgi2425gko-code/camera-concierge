@@ -18,7 +18,7 @@
 <div class="actions"><button type="button" id="back">戻る</button><button class="primary" type="submit" id="next">次へ　仕上がり →</button></div><button type="reset" class="reset">入力をリセット</button></form>
 <section id="result" class="result" aria-live="polite"><h2>撮影相談文ができました</h2><p class="note">内容を確認してコピーし、使いたいAIに貼り付けてください。</p><div id="recap"></div><textarea id="prompt" readonly aria-label="生成された撮影相談文"></textarea><p class="privacy">入力内容は端末内で処理され、運営者には送信されません。外部AIへの送信内容は、ご自身でご確認ください。</p><div class="buttons"><button type="button" id="copy" class="btn primary">相談文をコピー</button><button type="button" id="share" class="btn">共有する</button></div><p id="status" class="note" role="status"></p><h2>AIに相談する</h2><div class="ai-links"><a class="ai" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPTを開く ↗</a><a class="ai" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Geminiを開く ↗</a><a class="ai" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Copilotを開く ↗</a></div><p class="hint">先に相談文をコピーしてからAIを開き、入力欄に貼り付けてください。</p></section>
 <button id="edit" type="button">仕上がりの希望を編集</button><div class="safety"><strong>ご利用上の注意</strong><div>撮影設定はあくまで目安です。レンズの開放F値、焦点距離、光量、被写体の動き、カメラの性能によって適切な値は変わります。存在しない機能や設定値を断定しないようAIに依頼していますが、実機の取扱説明書と試し撮りで確認してください。フラッシュ禁止の会場では使用せず、撮影ルールと周囲の安全・プライバシーに配慮してください。</div></div>
-<div id="answerTools"></div><script defer src="./answers.js"></script><footer>ことパパのAIコンシェルジュ<br>家族の大切な瞬間を、もっと楽しく。</footer></main>
+<footer>ことパパのAIコンシェルジュ<br>家族の大切な瞬間を、もっと楽しく。</footer></main>
 <script>
 if (!('commandForElement' in HTMLButtonElement.prototype)) {
   for (const button of document.querySelectorAll('[commandfor="profile"]')) {
@@ -98,4 +98,5 @@ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.write
   });
 })();
 </script>
+<div id="answerTools"></div><script defer src="./answers.js"></script>
 </body></html>
