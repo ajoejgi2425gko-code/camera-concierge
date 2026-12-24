@@ -18,7 +18,7 @@
 <div class="actions"><button type="button" id="back">戻る</button><button class="primary" type="submit" id="next">次へ　仕上がり →</button></div><button type="reset" class="reset">入力をリセット</button></form>
 <section id="result" class="result" aria-live="polite"><h2>撮影相談文ができました</h2><p class="note">内容を確認してコピーし、使いたいAIに貼り付けてください。</p><div id="recap"></div><textarea id="prompt" readonly aria-label="生成された撮影相談文"></textarea><p class="privacy">入力内容は端末内で処理され、運営者には送信されません。外部AIへの送信内容は、ご自身でご確認ください。</p><div class="buttons"><button type="button" id="copy" class="btn primary">相談文をコピー</button><button type="button" id="share" class="btn">共有する</button></div><p id="status" class="note" role="status"></p><h2>AIに相談する</h2><div class="ai-links"><a class="ai" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPTを開く ↗</a><a class="ai" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Geminiを開く ↗</a><a class="ai" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer">Copilotを開く ↗</a></div><p class="hint">先に相談文をコピーしてからAIを開き、入力欄に貼り付けてください。</p></section>
 <button id="edit" type="button">仕上がりの希望を編集</button><div class="safety"><strong>ご利用上の注意</strong><div>撮影設定はあくまで目安です。レンズの開放F値、焦点距離、光量、被写体の動き、カメラの性能によって適切な値は変わります。存在しない機能や設定値を断定しないようAIに依頼していますが、実機の取扱説明書と試し撮りで確認してください。フラッシュ禁止の会場では使用せず、撮影ルールと周囲の安全・プライバシーに配慮してください。</div></div>
-<footer>ことパパのAIコンシェルジュ<br>家族の大切な瞬間を、もっと楽しく。</footer></main>
+<div id="answerTools"></div><script defer src="./answers.js"></script><footer>ことパパのAIコンシェルジュ<br>家族の大切な瞬間を、もっと楽しく。</footer></main>
 <script>
 if (!('commandForElement' in HTMLButtonElement.prototype)) {
   for (const button of document.querySelectorAll('[commandfor="profile"]')) {
@@ -65,4 +65,37 @@ function generate(){
 }
 show(0,false)
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('prompt').value);$('status').textContent='コピーしました。AIの入力欄に貼り付けてください。'}catch(e){$('prompt').focus();$('prompt').select();$('status').textContent='自動コピーできませんでした。選択した文章を手動でコピーしてください。'}});$('share').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'一眼レフ撮影コンシェルジュ',text:$('prompt').value})}catch(e){if(e.name!=='AbortError')$('status').textContent='共有できませんでした。コピー機能をご利用ください。'}}else $('status').textContent='この環境では共有機能が使えません。コピー機能をご利用ください。'});form.addEventListener('reset',()=>{$('recap').textContent='';show(0);});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).then(reg => reg.update()).catch(()=>{}));
-</script></body></html>
+</script>
+<script>
+(() => {
+  if (!("serviceWorker" in navigator)) return;
+  const sw = navigator.serviceWorker;
+  let previous = sw.controller;
+  sw.addEventListener("controllerchange", () => {
+    const firstInstall = !previous;
+    previous = sw.controller;
+    if (firstInstall || !previous || document.getElementById("versionNotice")) return;
+    const box = document.createElement("aside");
+    box.id = "versionNotice";
+    box.setAttribute("role", "status");
+    box.style.cssText = "position:fixed;top:env(safe-area-inset-top,0px);left:50%;transform:translateX(-50%);z-index:2147483646;box-sizing:border-box;width:min(96vw,32rem);padding:12px;border:2px solid currentColor;border-radius:12px;background:white;color:#263d47;box-shadow:0 4px 20px #0002;font:16px/1.6 system-ui";
+    box.textContent = "新しい版が利用できます。入力内容を保存してから更新してください。";
+    const actions = document.createElement("div");
+    actions.style.cssText = "display:flex;gap:8px;margin-top:8px";
+    for (const label of ["更新する", "あとで"]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.style.cssText = "flex:1;min-height:44px;border:1px solid currentColor;border-radius:8px;background:white;color:inherit;font:inherit;cursor:pointer";
+      button.onclick = () => {
+        if (label === "あとで") box.remove();
+        else if (confirm("未保存の入力は失われます。再読み込みしますか？")) location.reload();
+      };
+      actions.append(button);
+    }
+    box.append(actions);
+    document.body.append(box);
+  });
+})();
+</script>
+</body></html>
